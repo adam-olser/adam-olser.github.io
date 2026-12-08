@@ -35,12 +35,12 @@ const PROJECTS: Project[] = [
     image: '/previews/drift-board.webp',
   },
   {
-    name: 'React Music Player',
-    tag: 'Interface',
-    blurb: 'A minimal music player with keyboard controls and playlist support.',
-    demo: 'https://react-music-app-adamo.netlify.app/',
-    code: 'https://github.com/adam-olser/react-music-player',
-    image: '/previews/react-music-player.webp',
+    name: 'Webhook Lab',
+    tag: 'Backend',
+    blurb: 'A webhook relay with signed, retried deliveries, replay and a live public dashboard.',
+    demo: 'https://webhook-lab-adamolser.duckdns.org/',
+    code: 'https://github.com/adam-olser/webhook-lab',
+    image: '/previews/webhook-lab.webp',
   },
 ];
 
