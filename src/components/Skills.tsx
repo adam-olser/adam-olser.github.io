@@ -1,5 +1,23 @@
-const CORE = ['JavaScript', 'TypeScript', 'Next.js', 'React.js', 'GraphQL', 'Relay', 'REST APIs', 'Node.js', 'Express', 'XState', 'React Hook Form'];
-const TOOLING = ['Cypress', 'Vitest', 'React Testing Library', 'Datadog APM', 'Docker', 'Kubernetes', 'GitLab CI/CD', 'Figma'];
+import {
+  siCypress, siDatadog, siDocker, siExpress, siFigma, siGitlab, siGraphql, siJavascript, siKubernetes,
+  siNextdotjs, siNodedotjs, siOpenapiinitiative, siReact, siRelay, siTestinglibrary,
+  siTypescript, siVitest, siXstate, type SimpleIcon,
+} from 'simple-icons';
+
+const CORE: [string, SimpleIcon][] = [
+  ['JavaScript', siJavascript], ['TypeScript', siTypescript], ['Next.js', siNextdotjs], ['React.js', siReact],
+  ['GraphQL', siGraphql], ['Relay', siRelay], ['REST APIs', siOpenapiinitiative], ['Node.js', siNodedotjs],
+  ['Express', siExpress], ['XState', siXstate],
+];
+const TOOLING: [string, SimpleIcon][] = [
+  ['Cypress', siCypress], ['Vitest', siVitest], ['React Testing Library', siTestinglibrary], ['Datadog APM', siDatadog],
+  ['Docker', siDocker], ['Kubernetes', siKubernetes], ['GitLab CI/CD', siGitlab], ['Figma', siFigma],
+];
+
+// Monochrome brand marks (simple-icons, CC0), drawn in the surrounding text colour.
+const Logo = ({ icon }: { icon: SimpleIcon }) => (
+  <svg className="logo" viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>
+);
 
 export function Skills() {
   return (
@@ -9,13 +27,13 @@ export function Skills() {
         <div>
           <h3 className="sub">Core</h3>
           <div className="chips">
-            {CORE.map((c) => <span key={c} className="chip">{c}</span>)}
+            {CORE.map(([name, icon]) => <span key={name} className="chip"><Logo icon={icon} />{name}</span>)}
           </div>
         </div>
         <div>
           <h3 className="sub">Tooling</h3>
           <ul className="tooling">
-            {TOOLING.map((t) => <li key={t}><span aria-hidden="true">▪ </span>{t}</li>)}
+            {TOOLING.map(([name, icon]) => <li key={name}><Logo icon={icon} />{name}</li>)}
           </ul>
         </div>
       </div>

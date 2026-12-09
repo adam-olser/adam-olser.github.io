@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { EXTERNAL } from '../links';
 
 // Each card plays public/previews/<slug>.mp4, a short loop recorded from the real app whose end
 // crossfades into its start; <slug>.webp is its first frame, shown as the poster.
@@ -71,8 +72,6 @@ function LoopVideo({ src, poster }: { src: string; poster: string }) {
   return <video ref={ref} src={src} poster={poster} width={960} height={720} muted loop playsInline preload="none" aria-hidden="true" />;
 }
 
-const ext = { target: '_blank', rel: 'noopener noreferrer' };
-
 export function Work() {
   return (
     <section id="work" className="section" aria-labelledby="projects-h">
@@ -84,7 +83,7 @@ export function Work() {
         {PROJECTS.map((p) => (
           <article key={p.name} className="card">
             <div className="shot">
-              <a href={p.demo} {...ext} aria-label={`Open ${p.name} demo`}>
+              <a href={p.demo} {...EXTERNAL} aria-label={`Open ${p.name} demo`}>
                 <LoopVideo src={`/previews/${p.slug}.mp4`} poster={`/previews/${p.slug}.webp`} />
               </a>
               <span className="tag">{p.tag}</span>
@@ -95,8 +94,8 @@ export function Work() {
                 <p>{p.blurb}</p>
               </div>
               <div className="btns">
-                <a href={p.code} {...ext} className="btn">Code</a>
-                <a href={p.demo} {...ext} className="btn btn-fill">Demo</a>
+                <a href={p.code} {...EXTERNAL} className="btn">Code</a>
+                <a href={p.demo} {...EXTERNAL} className="btn btn-fill">Demo</a>
               </div>
             </div>
           </article>

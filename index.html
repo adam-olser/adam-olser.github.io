@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://adam-olser.github.io/" />
     <meta name="theme-color" content="#0A0A0A" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,31 +13,38 @@
     <!-- Non-blocking: preload as style, apply on load; system fonts show meanwhile -->
     <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
-    <!-- Theme init: dark by default; apply a saved light choice before React renders to prevent flash -->
+    <!-- Before first paint: mark JS as on (the portrait photo is then only a WebGL fallback) and apply a saved light theme -->
     <script>
+      document.documentElement.classList.add('js');
       try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch {}
     </script>
     
-    <!-- Meta tags for SEO and social sharing -->
-    <meta name="description" content="Adam Olšer, software engineer in Barcelona working with React, TypeScript, Next.js and GraphQL. I build software that people use every day and rarely have to think about." />
-    <meta name="keywords" content="Adam Olšer, Software Engineer, Frontend Engineer, React, TypeScript, Next.js, GraphQL" />
-    <meta name="author" content="Adam Olser" />
+    <!-- Search and social previews -->
+    <meta name="description" content="Adam Olšer, software engineer in Barcelona. I build reliable software that people use every day, with React, TypeScript, Next.js, GraphQL and Node.js." />
+    <meta name="author" content="Adam Olšer" />
 
-    <!-- Open Graph meta tags -->
-    <meta property="og:title" content="Adam Olšer, Software Engineer" />
-    <meta property="og:description" content="React, TypeScript and Next.js engineer in Barcelona. I build software that people use every day and rarely have to think about." />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Adam Olšer" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://adam-olser.github.io/" />
+    <meta property="og:title" content="Adam Olšer, Software Engineer" />
+    <meta property="og:description" content="Software engineer in Barcelona working with React, TypeScript, Next.js and GraphQL. Selected work, tech stack and how to get in touch." />
     <meta property="og:image" content="https://adam-olser.github.io/previews/og.jpg" />
-    <meta name="twitter:image" content="https://adam-olser.github.io/previews/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Adam Olšer, software engineer: portfolio header" />
+    <meta property="profile:first_name" content="Adam" />
+    <meta property="profile:last_name" content="Olšer" />
 
-    <!-- Twitter Card meta tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Adam Olšer, Software Engineer" />
-    <meta name="twitter:description" content="React, TypeScript and Next.js engineer in Barcelona. I build software that people use every day and rarely have to think about." />
-    
+    <meta name="twitter:description" content="Software engineer in Barcelona working with React, TypeScript, Next.js and GraphQL. Selected work, tech stack and how to get in touch." />
+    <meta name="twitter:image" content="https://adam-olser.github.io/previews/og.jpg" />
+    <meta name="twitter:image:alt" content="Adam Olšer, software engineer: portfolio header" />
+
+    <!-- Structured data: who this page is about (search engines and AI assistants read this) -->
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Adam Olšer","jobTitle":"Software Engineer","url":"https://adam-olser.github.io/","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://github.com/adam-olser","https://www.linkedin.com/in/adam-ol%C5%A1er-633027142/"]}
+      {"@context":"https://schema.org","@type":"ProfilePage","url":"https://adam-olser.github.io/","mainEntity":{"@type":"Person","name":"Adam Olšer","jobTitle":"Software Engineer","url":"https://adam-olser.github.io/","image":"https://adam-olser.github.io/portrait.jpg","email":"mailto:adam.olser@gmail.com","description":"Software engineer in Barcelona. Started in QA in 2018, now builds frontend and full-stack products with React, TypeScript, Next.js and GraphQL.","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"knowsAbout":["JavaScript","TypeScript","React","Next.js","GraphQL","Relay","REST APIs","Node.js","Express","XState","Cypress","Vitest","Docker","Kubernetes"],"sameAs":["https://github.com/adam-olser","https://www.linkedin.com/in/adam-ol%C5%A1er-633027142/"]}}
     </script>
 
     <title>Adam Olšer, Software Engineer</title>

@@ -1,14 +1,22 @@
 # Adam Olšer
 
-> Software engineer based in Barcelona. I build software that people use every day and rarely have to think about.
+> Software engineer based in Barcelona. I build reliable software that people use every day. Frontend-focused (React, TypeScript, Next.js, GraphQL), comfortable across the stack. Open to engineering roles, remote or relocation.
 
 ## Links
-- [Portfolio](https://adam-olser.github.io/): selected work, skills and story
+- [Portfolio](https://adam-olser.github.io/): selected work, tech stack, story and contact
 - [GitHub](https://github.com/adam-olser)
 - [LinkedIn](https://www.linkedin.com/in/adam-ol%C5%A1er-633027142/)
+- Email: adam.olser@gmail.com
 
 ## Selected work
-- [Webhook Lab](https://webhook-lab-adamolser.duckdns.org/): webhook relay with signed, retried deliveries and a live public dashboard
-- [Drift Board](https://driftboard-4yjg.onrender.com/): collaborative kanban board that syncs live
-- [QR Studio](https://adam-olser.github.io/qr-studio/): QR code generator with a rate-limited backend
-- [Capy Onsen](https://adam-olser.github.io/capy-onsen/): pixel-art capybara onsen with six mini-games
+- [Webhook Lab](https://webhook-lab-adamolser.duckdns.org/) ([code](https://github.com/adam-olser/webhook-lab)): webhook relay with signed, retried deliveries, replay and a live public dashboard
+- [Drift Board](https://driftboard-4yjg.onrender.com/) ([code](https://github.com/adam-olser/drift-board)): collaborative kanban board that syncs live, no account needed
+- [QR Studio](https://adam-olser.github.io/qr-studio/) ([code](https://github.com/adam-olser/qr-studio)): QR code generator with a rate-limited backend and a fast web frontend
+- [Capy Onsen](https://adam-olser.github.io/capy-onsen/) ([code](https://github.com/adam-olser/capy-onsen)): pixel-art capybara onsen with six mini-games
+
+## Tech stack
+- Core: JavaScript, TypeScript, Next.js, React, GraphQL, Relay, REST APIs, Node.js, Express, XState
+- Tooling: Cypress, Vitest, React Testing Library, Datadog APM, Docker, Kubernetes, GitLab CI/CD, Figma
+
+## Story
+Started in 2018 as a QA engineer, building a Cypress end-to-end suite that made CI dependable, then moved into software engineering. Built and maintained an account platform and its authentication (login, sessions, payments, profile), worked on an OAuth 2.0 migration, led a React 19 and Next.js 15 migration across three frontend projects with zero downtime, helped move frontend projects into a monorepo, and designed a shared authentication package used by several frontend projects and the native apps.

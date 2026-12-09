@@ -1,5 +1,6 @@
-/* T1 "Terminal editorial". Dark by default; <html class="light"> swaps the ground and accent. */
-:root {
+/* T1 "Terminal editorial". Dark by default; <html class="light"> swaps the ground and accent.
+   The Story band takes the opposite palette, so it reads inverted in either theme. */
+:root, :root.light #story {
   --bg: #0A0A0A;
   --ink: #EDEDED;
   --muted: #A8A8A8;
@@ -15,7 +16,7 @@
   --display: Archivo, sans-serif;
   color-scheme: dark;
 }
-:root.light {
+:root.light, :root:not(.light) #story {
   --bg: #F4F4EF;
   --ink: #111111;
   --muted: #45453F;
@@ -44,7 +45,12 @@ a:hover { opacity: 0.8; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .eyebrow { font: 700 10px var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
 .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--accent); }
-.section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+.section { padding: 72px 0; }
+
+/* Full-bleed section bands (the background is extended to the window edges, the content stays in .wrap) */
+#work, #story, #contact { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+#work, #contact { --band: var(--surface); }
+#story { --band: var(--bg); color: var(--ink); }
 
 /* Header */
 .hdr { border-bottom: 1px solid var(--line); }
@@ -71,7 +77,7 @@ a:hover { opacity: 0.8; }
 }
 
 /* Hero */
-.hero { padding: 48px 0 56px; border-bottom: 1px solid var(--line); }
+.hero { padding: 48px 0 56px; }
 .hero-in { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; }
 .portrait-box { flex: 0 1 280px; min-width: 0; width: 100%; max-width: 280px; }
 .portrait {
@@ -85,6 +91,8 @@ a:hover { opacity: 0.8; }
 }
 .portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .portrait img { object-fit: cover; filter: grayscale(1) contrast(1.1); }
+/* With JS the particles draw the portrait, so the photo stays hidden unless WebGL is unavailable */
+.js .portrait img:not(.fallback) { opacity: 0; } /* opacity, not visibility: keeps the alt text for screen readers */
 .hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .hero h1 { font: 800 clamp(48px, 6vw, 88px) / 0.9 var(--display); font-stretch: 80%; letter-spacing: -0.02em; }
 .tagline { font: 700 clamp(20px, 2vw, 26px) / 1.15 var(--display); font-stretch: 92%; }
@@ -159,10 +167,20 @@ a:hover { opacity: 0.8; }
 }
 .sub { margin-bottom: 16px; font: 700 11px var(--mono); letter-spacing: 0.12em; color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 8px 16px; background: var(--surface); border-radius: 4px; font: 700 14px var(--mono); transition: color 0.15s; }
+/* Chips and tooling rows share one height and gap, so the two columns line up row by row */
+.chip, .tooling li { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; }
+.chip { white-space: nowrap; }
+.tooling li { line-height: 1.3; } /* a long name may wrap on phones; the row just grows */
+.chip { padding: 0 14px; background: var(--surface); border-radius: 4px; font: 700 14px var(--mono); transition: color 0.15s; }
 .chip:hover { color: var(--accent); }
-.tooling { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.tooling span { color: var(--accent); }
+.tooling { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+/* Phones: Core chips and Tooling share one even two-column grid */
+@media (max-width: 639px) {
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tooling { column-gap: 8px; }
+}
+.logo { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+.tooling .logo { color: var(--accent); }
 
 /* Story and Contact: centred, eyebrow + card-style title and body */
 .centered { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -184,5 +202,5 @@ a:hover { opacity: 0.8; }
 .pill-fill { padding: 0 26px; background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 700; }
 
 /* Footer */
-.ftr { border-top: 1px solid var(--line); }
+.ftr { border-top: 1px solid var(--line); background: var(--surface); }
 .ftr-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 20px; font-family: var(--mono); font-size: 11px; color: var(--faint); }

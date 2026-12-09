@@ -18,20 +18,22 @@ const getLight = () => document.documentElement.classList.contains('light');
 function App() {
   const isLight = useSyncExternalStore(subscribeTheme, getLight, () => false);
 
-  // Smooth wheel/trackpad scrolling (off for reduced motion). #links are handled here rather than by
-  // the browser: native hash navigation reloads some embedded browsers, and Lenis's own `anchors`
-  // option doesn't cancel it, so the native jump and the eased scroll fight each other.
+  // Smooth wheel/trackpad scrolling with Lenis, on desktop only. On touch devices it adds nothing (touch
+  // scrolling stays native) but its non-passive touch listeners make every swipe wait for the main thread,
+  // so phones get native scrolling and native smooth scrollIntoView. Reduced motion jumps instantly.
+  // #links are handled here rather than by the browser: native hash navigation reloads some embedded
+  // browsers, and Lenis's own `anchors` option doesn't cancel it.
   useEffect(() => {
-    const lenis = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? null
-      : new Lenis({ lerp: 0.2, autoRaf: true });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const lenis = !reduced && desktop ? new Lenis({ lerp: 0.2, autoRaf: true }) : null;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       const target = a && document.querySelector<HTMLElement>(a.hash);
       if (!target) return;
       e.preventDefault();
       if (lenis) lenis.scrollTo(target);
-      else target.scrollIntoView();
+      else target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     };
     document.addEventListener('click', onClick);
     return () => {
@@ -49,7 +51,7 @@ function App() {
     <>
       <header className="hdr">
         <div className="wrap hdr-in">
-          <a href="#about" className="mark" aria-label="Adam Olšer, back to top">AO</a>
+          <a href="#about" className="mark" aria-label="AO, Adam Olšer, back to top">AO</a>
           <nav className="nav" aria-label="Main">
             <a href="#work">Work</a>
             <a href="#skills">Skills</a>
