@@ -1,73 +1,206 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/*
-  CSS custom properties for the Editorial Intelligence design system.
-  Values are stored as raw RGB channels (no rgb() wrapper) so Tailwind's
-  opacity modifier syntax — e.g. bg-primary/10 — works correctly.
-*/
-
-:root {
-  /* ── Acid Cyan (light mode) ─────────────────────────────── */
-  --color-primary:                   0 140 110;    /* #008c6e deep teal */
-  --color-primary-container:         180 255 235;  /* #b4ffeb light cyan */
-  --color-on-primary:                255 255 255;  /* #ffffff */
-  --color-surface:                   240 252 250;  /* #f0fcfa cool off-white */
-  --color-surface-dim:               210 240 236;  /* #d2f0ec */
-  --color-surface-bright:            255 255 255;  /* #ffffff */
-  --color-surface-container-lowest:  255 255 255;  /* #ffffff */
-  --color-surface-container-low:     232 248 244;  /* #e8f8f4 */
-  --color-surface-container:         220 244 240;  /* #dcf4f0 */
-  --color-surface-container-high:    205 238 232;  /* #cdeee8 */
-  --color-surface-container-highest: 190 232 224;  /* #bee8e0 */
-  --color-surface-variant:           190 232 224;  /* #bee8e0 */
-  --color-on-surface:                4 30 26;      /* #041e1a deep teal-black */
-  --color-on-surface-variant:        20 80 68;     /* #145044 */
-  --color-background:                240 252 250;  /* #f0fcfa */
-  --color-on-background:             4 30 26;      /* #041e1a */
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* T1 "Terminal editorial". Dark by default; <html class="light"> swaps the ground and accent.
+   The Story band takes the opposite palette, so it reads inverted in either theme. */
+:root, :root.light #story {
+  --bg: #0A0A0A;
+  --ink: #EDEDED;
+  --muted: #A8A8A8;
+  --faint: #8A8A8A;
+  --line: #1E1E1E;
+  --border: #333333;
+  --card-border: #262626;
+  --surface: #141414;
+  --accent: #3ED6CF;
+  --fill: #3ED6CF;
+  --on-fill: #0A0A0A;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display: Archivo, sans-serif;
+  color-scheme: dark;
 }
-
-.dark {
-  /* ── Acid Cyan ──────────────────────────── */
-  --color-primary:                   0 255 200;    /* #00FFC8 acid cyan */
-  --color-primary-container:         0 50 40;      /* dark cyan container */
-  --color-on-primary:                0 0 0;        /* #000000 */
-  --color-surface:                   4 8 8;        /* #040808 deep teal-black */
-  --color-surface-dim:               4 8 8;        /* #040808 */
-  --color-surface-bright:            12 28 28;     /* #0c1c1c */
-  --color-surface-container-lowest:  2 5 5;        /* #020505 */
-  --color-surface-container-low:     8 18 18;      /* #081212 */
-  --color-surface-container:         10 22 22;     /* #0a1616 */
-  --color-surface-container-high:    14 30 30;     /* #0e1e1e */
-  --color-surface-container-highest: 20 40 40;     /* #142828 */
-  --color-surface-variant:           20 40 40;     /* #142828 */
-  --color-on-surface:                210 255 250;  /* #d2fffa */
-  --color-on-surface-variant:        120 200 190;  /* #78c8be */
-  --color-background:                4 8 8;        /* #040808 */
-  --color-on-background:             210 255 250;  /* #d2fffa */
-}
-
-html {
-  scroll-behavior: smooth;
+:root.light, :root:not(.light) #story {
+  --bg: #F4F4EF;
+  --ink: #111111;
+  --muted: #45453F;
+  --faint: #5C5C55;
+  --line: #DCDCD4;
+  --border: #B9B9B0;
+  --card-border: #D0D0C8;
+  --surface: #E8E8E1;
+  --accent: #0B6F6B;
+  --fill: #0B6F6B;
+  --on-fill: #FFFFFF;
+  color-scheme: light;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: rgb(var(--color-background));
-  color: rgb(var(--color-on-surface));
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { opacity: 0.8; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.eyebrow { font: 700 10px var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--accent); }
+.section { padding: 72px 0; }
+
+/* Full-bleed section bands (the background is extended to the window edges, the content stays in .wrap) */
+#work, #story, #contact { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+#work, #contact { --band: var(--surface); }
+#story { --band: var(--bg); color: var(--ink); }
+
+/* Header */
+.hdr { border-bottom: 1px solid var(--line); }
+.hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; }
+.mark {
+  justify-self: start; display: inline-flex; justify-content: center; align-items: center;
+  width: 40px; height: 40px; border-radius: 12px; background: var(--fill); color: var(--on-fill);
+  font: 700 15px var(--mono); letter-spacing: -0.04em; text-decoration: none;
+}
+.nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+.nav a { text-decoration: none; transition: color 0.2s; }
+.nav a:hover { color: var(--accent); opacity: 1; }
+.toggle {
+  justify-self: end; display: inline-flex; justify-content: center; align-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; transition: color 0.2s;
+}
+.toggle:hover { color: var(--accent); }
+.toggle svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.moon, .light .sun { display: none; }
+.light .moon { display: block; }
+@media (max-width: 480px) {
+  .hdr-in { padding: 12px 16px; gap: 8px; }
+  .nav { gap: 4px 14px; font-size: 11px; }
 }
 
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  user-select: none;
+/* Hero */
+.hero { padding: 48px 0 56px; }
+.hero-in { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; }
+.portrait-box { flex: 0 1 280px; min-width: 0; width: 100%; max-width: 280px; }
+.portrait {
+  position: relative; aspect-ratio: 1 / 1; background: var(--bg); overflow: hidden; border-radius: 36px;
+  --fade-x: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  --fade-y: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+.portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portrait img { object-fit: cover; filter: grayscale(1) contrast(1.1); }
+/* With JS the particles draw the portrait, so the photo stays hidden unless WebGL is unavailable */
+.js .portrait img:not(.fallback) { opacity: 0; } /* opacity, not visibility: keeps the alt text for screen readers */
+.hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.hero h1 { font: 800 clamp(48px, 6vw, 88px) / 0.9 var(--display); font-stretch: 80%; letter-spacing: -0.02em; }
+.tagline { font: 700 clamp(20px, 2vw, 26px) / 1.15 var(--display); font-stretch: 92%; }
+.facts {
+  margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+}
+.facts dt { color: var(--accent); }
+.facts dd { margin-top: 4px; color: var(--muted); }
+/* Phones: small portrait left, kicker/name/tagline right, facts full width below */
+@media (max-width: 639px) {
+  .hero { padding: 32px 0 40px; }
+  .hero-in { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px 20px; align-items: center; }
+  .hero-text { display: contents; }
+  .portrait-box { grid-row: 1 / 4; align-self: center; }
+  .portrait { border-radius: 24px; }
+  .hero h1 { font-size: clamp(36px, 11vw, 48px); }
+  .tagline { font-size: 17px; }
+  .facts { grid-column: 1 / -1; margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
 
-#root {
-  min-height: 100vh;
+/* Work */
+.work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 40px; }
+.caption { margin-left: auto; text-align: right; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--faint); }
+.work-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 48px; row-gap: 64px; }
+@media (min-width: 640px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card:nth-child(even) { margin-top: 56px; }
 }
+.card { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.shot { position: relative; }
+.shot a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; border: 1px solid var(--card-border); background: var(--surface); transition: border-color 0.5s, box-shadow 0.5s; }
+.shot a:hover { opacity: 1; } /* the outline is its hover cue; the global link fade would grey the video */
+.card h3 { transition: color 0.2s; }
+/* Hovered (or keyboard-focused) card: lifted preview with a 2px accent outline (1px border + 1px ring,
+   so the video inside doesn't shift), accent title */
+.shot { transition: transform 0.5s; --ring: color-mix(in srgb, var(--accent) 60%, transparent); }
+@media (hover: hover) {
+  .card:hover .shot { transform: translateY(-4px); }
+  .card:hover .shot a { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
+  .card:hover h3 { color: var(--accent); }
+}
+.card:focus-within .shot { transform: translateY(-4px); }
+.card:focus-within .shot a { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
+.card:focus-within h3 { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .shot { transition: none; transform: none !important; }
+}
+.shot img, .shot video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tag {
+  position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--accent);
+}
+.card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.card-body > div:first-child { min-width: 0; flex: 1; }
+/* Card text style, shared by the centred Story and Contact sections */
+.card h3, .title { margin-bottom: 8px; font: 800 34px / 1 var(--display); font-stretch: 85%; }
+.card p, .body { max-width: 440px; color: var(--muted); font-size: 15px; }
+.btns { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.btn {
+  display: inline-block; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--border);
+  font: 700 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; text-decoration: none; transition: opacity 0.15s;
+}
+.btn-fill { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+
+/* Skills */
+.skills-h { margin-bottom: 40px; }
+.skills-grid {
+  display: grid; column-gap: 48px; row-gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, calc((100% - 48px) / 2))), 1fr));
+}
+.sub { margin-bottom: 16px; font: 700 11px var(--mono); letter-spacing: 0.12em; color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Chips and tooling rows share one height and gap, so the two columns line up row by row */
+.chip, .tooling li { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; }
+.chip { white-space: nowrap; }
+.tooling li { line-height: 1.3; } /* a long name may wrap on phones; the row just grows */
+.chip { padding: 0 14px; background: var(--surface); border-radius: 4px; font: 700 14px var(--mono); transition: color 0.15s; }
+.chip:hover { color: var(--accent); }
+.tooling { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+/* Phones: Core chips and Tooling share one even two-column grid */
+@media (max-width: 639px) {
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tooling { column-gap: 8px; }
+}
+.logo { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
+.tooling .logo { color: var(--accent); }
+
+/* Story and Contact: centred, eyebrow + card-style title and body */
+.centered { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.centered .eyebrow { margin-bottom: 16px; }
+.centered .body { max-width: 600px; }
+.centered .body + .body { margin-top: 12px; }
+
+/* Contact */
+.contact { padding: 88px 0 72px; }
+.send { margin-top: 28px; }
+.socials { display: flex; gap: 16px; margin-top: 24px; }
+.socials a { display: inline-flex; padding: 8px; color: var(--muted); transition: color 0.15s; }
+.socials a:hover { color: var(--accent); opacity: 1; }
+.socials svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pill {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 13px; text-decoration: none;
+}
+.pill-fill { padding: 0 26px; background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 700; }
+
+/* Footer */
+.ftr { border-top: 1px solid var(--line); background: var(--surface); }
+.ftr-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 20px; font-family: var(--mono); font-size: 11px; color: var(--faint); }

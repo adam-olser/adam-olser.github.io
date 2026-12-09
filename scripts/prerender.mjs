@@ -1,5 +1,5 @@
 // Bake the rendered page into dist/index.html so crawlers that skip JavaScript see real content.
-// The client still mounts with createRoot, which replaces this markup with the live app.
+// The client hydrates this markup (src/main.tsx) instead of rendering from scratch.
 import { createServer } from 'vite';
 import { readFileSync, writeFileSync } from 'node:fs';
 

@@ -1,20 +1,14 @@
-import { Reveal } from './Reveal';
-
 export function Story() {
   return (
-    <section id="story" className="py-24 md:py-32 px-8 sm:px-12 md:px-24 bg-on-surface text-surface">
-      <Reveal className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-surface/70">Story</span>
-        <h2 className="text-4xl md:text-5xl font-black tracking-tight max-w-[18ch]">
-          Started on a grid, still solving puzzles.
-        </h2>
-        <p className="text-lg md:text-xl leading-relaxed text-surface/85 max-w-[54ch]">
-          As a teenager I learned to program by steering Karel the Robot around a grid. Moving one little robot until it did the right thing turned out to be the whole job.
-        </p>
-        <p className="text-lg md:text-xl leading-relaxed text-surface/85 max-w-[54ch]">
-          Grew up in the Czech Republic. Lived in Barcelona, then Tokyo, and now back in Barcelona.
-        </p>
-      </Reveal>
+    <section id="story" className="section centered" aria-labelledby="story-h">
+      <p className="eyebrow">Story</p>
+      <h2 id="story-h" className="title">I began by breaking software. Now I build it.</h2>
+      <p className="body">
+        I started in 2018 as a QA engineer, building better testing: a Cypress end-to-end suite that made our CI runs dependable. Then I moved into software engineering to build things myself. At Kiwi.com I built and maintained the account platform and its authentication (login, sessions, payments and profile), and worked on the OAuth 2.0 migration that made sign-in noticeably more reliable.
+      </p>
+      <p className="body">
+        I led the React 19 and Next.js 15 migration across three major frontend projects with zero downtime, and documented the process for future upgrades. I also helped move our frontend projects from separate repositories into a single monorepo, and designed @kiwicom/nitro/auth, the shared authentication package used by several frontend projects and the native apps. Better observability and runbooks helped the team recover from incidents faster.
+      </p>
     </section>
   );
 }

@@ -5,8 +5,10 @@ Personal portfolio — [adam-olser.github.io](https://adam-olser.github.io)
 ## Stack
 
 - React 19 + TypeScript + Vite
-- Tailwind CSS v3
-- three.js for the hero canvas (loaded lazily), Lenis for smooth scrolling
+- Plain CSS with theme tokens (`src/index.css`), dark by default
+- Dependency-free WebGL particle portrait (`src/portraitMatrix.ts`)
+- Lenis for smooth scrolling, simple-icons for the tech stack logos
+- Project previews are short looping videos in `public/previews/` recorded from each app
 - Prerendered at build time (`scripts/prerender.mjs`) so crawlers see real HTML
 
 ## Development
