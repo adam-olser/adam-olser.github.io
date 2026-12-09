@@ -1,52 +1,35 @@
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../links';
-import { Reveal } from './Reveal';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-surface-container-low py-24 md:py-32 px-8 sm:px-12 md:px-24">
-      <Reveal className="max-w-[1440px] mx-auto text-center flex flex-col items-center gap-6">
-        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Contact</span>
-        <h2 className="text-4xl md:text-6xl font-black tracking-tight text-on-surface max-w-[18ch]">
-          Let's work together
-        </h2>
-        <p className="text-on-surface-variant text-xl max-w-xl">
-          Open to senior engineering roles and high-impact remote or relocation opportunities.
-        </p>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="inline-flex items-center bg-primary text-on-primary px-10 py-5 rounded-amethyst text-base font-bold hover:shadow-glow hover:-translate-y-0.5 transition-all duration-200 active:scale-95 mt-4"
-        >
-          Send a Message
+    <section id="contact" className="contact centered" aria-labelledby="contact-h">
+      <p className="eyebrow">Contact</p>
+      <h2 id="contact-h" className="title">Let’s talk</h2>
+      <p className="body">Open to engineering roles, remote or relocation.</p>
+      <a href={`mailto:${EMAIL}`} className="pill pill-fill send">Send a message</a>
+      <div className="socials">
+        <a href={GITHUB_URL} {...ext} aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
         </a>
-
-        <div className="flex justify-center gap-8 mt-10">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-on-surface-variant hover:text-primary transition-colors"
-          >
-            <span className="material-symbols-outlined text-4xl">code</span>
-          </a>
-          <a
-            href={`mailto:${EMAIL}`}
-            aria-label="Email"
-            className="text-on-surface-variant hover:text-primary transition-colors"
-          >
-            <span className="material-symbols-outlined text-4xl">alternate_email</span>
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-on-surface-variant hover:text-primary transition-colors"
-          >
-            <span className="material-symbols-outlined text-4xl">share</span>
-          </a>
-        </div>
-      </Reveal>
+        <a href={`mailto:${EMAIL}`} aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </a>
+        <a href={LINKEDIN_URL} {...ext} aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+      </div>
     </section>
   );
 }
